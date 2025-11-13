@@ -1,103 +1,143 @@
-import Image from "next/image";
+'use client';
+import Link from 'next/link';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="p-6 max-w-6xl mx-auto space-y-10">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section */}
+      <section className="text-center bg-gray-900 rounded-xl p-10 shadow-lg">
+        <h1 className="text-5xl font-bold mb-4 text-gray-100">Welcome to Our Store</h1>
+        <p className="text-lg text-gray-300 mb-6">
+          Discover a wide range of products tailored just for you.
+        </p>
+        <Link href="/products">
+          <button className="bg-black text-white px-6 py-3 rounded-md hover:bg-gray-400 transition">
+            Explore Now
+          </button>
+        </Link>
+      </section>
+
+      {/* Featured Products Section */}
+      <section>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Featured Products</h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+          {/* Product 1 */}
+          <div className="border rounded-lg p-4 shadow hover:shadow-lg transition">
+            <div className="w-full h-48 overflow-hidden rounded-md mb-3">
+              <img
+                src="https://res.cloudinary.com/dodfv5sbg/image/upload/v1759992480/shopping_wlnrtp.webp"
+                alt="Smart Watch"
+                className="w-full h-full object-cover rounded-md"
+              />
+            </div>
+            <h3 className="font-semibold text-lg">Smart Watch</h3>
+            <p className="text-gray-500">Electronics</p>
+            <p className="font-bold mt-1">$199</p>
+          </div>
+
+          {/* Product 2 */}
+          <div className="border rounded-lg p-4 shadow hover:shadow-lg transition">
+            <div className="w-full h-48 overflow-hidden rounded-md mb-3">
+              <img
+                src="https://res.cloudinary.com/dodfv5sbg/image/upload/v1760085054/shopping_mclwdf.webp"
+                alt="I Phone 16"
+                className="w-full h-full object-cover rounded-md"
+              />
+            </div>
+            <h3 className="font-semibold text-lg">I Phone 16</h3>
+            <p className="text-gray-500">Electronics</p>
+            <p className="font-bold mt-1">$299</p>
+          </div>
+
+          {/* Product 3 */}
+          <div className="border rounded-lg p-4 shadow hover:shadow-lg transition">
+            <div className="w-full h-48 overflow-hidden rounded-md mb-3">
+              <img
+                src="https://res.cloudinary.com/dodfv5sbg/image/upload/v1760085100/shopping_ynu2iu.webp"
+                alt="Bracelet"
+                className="w-full h-full object-cover rounded-md"
+              />
+            </div>
+            <h3 className="font-semibold text-lg">Bracelet</h3>
+            <p className="text-gray-500">Fashion</p>
+            <p className="font-bold mt-1">$99</p>
+          </div>
+
+          {/* Product 4 */}
+          <div className="border rounded-lg p-4 shadow hover:shadow-lg transition">
+            <div className="w-full h-48 overflow-hidden rounded-md mb-3">
+              <img
+                src="https://res.cloudinary.com/dodfv5sbg/image/upload/v1760085128/shopping_ldrsj1.webp"
+                alt="Leather Jacket"
+                className="w-full h-full object-cover rounded-md"
+              />
+            </div>
+            <h3 className="font-semibold text-lg">Leather Jacket</h3>
+            <p className="text-gray-500">Fashion</p>
+            <p className="font-bold mt-1">$149</p>
+          </div>
+
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* About Section */}
+      <h2 className="text-3xl font-bold mb-4 text-gray-400">About Our Store</h2>
+      <section className="bg-gray-800 rounded-xl p-6 shadow">
+        <p className="text-gray-100 mb-2">
+          Our store offers a wide selection of products ranging from fashion accessories to electronics.
+          We carefully curate our inventory to provide quality and style for every customer.
+        </p>
+        <p className="text-gray-300 mb-2">
+          Our goal is to make shopping easy, fun, and convenient. Whether you're looking for trendy jewelry,
+          smart gadgets, or everyday essentials, we've got you covered.
+        </p>
+        <p className="text-gray-400">
+          We constantly update our catalog to include the latest trends and products that meet your needs.
+          Your satisfaction is our top priority!
+        </p>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section>
+        <h2 className="text-3xl font-bold mb-6 text-gray-400">Why Choose Us</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="bg-gray-100 p-6 rounded-lg shadow text-center">
+            <h3 className="font-semibold text-xl text-black mb-2">Quality Products</h3>
+            <p className="text-gray-600">
+              We provide only carefully selected, high-quality items for our customers.
+            </p>
+          </div>
+          <div className="bg-gray-200 p-6 rounded-lg shadow text-center">
+            <h3 className="font-semibold text-xl text-black mb-2">Fast Delivery</h3>
+            <p className="text-gray-600">
+              Quick and reliable delivery to ensure your products reach you on time.
+            </p>
+          </div>
+          <div className="bg-gray-300 p-6 rounded-lg shadow text-center">
+            <h3 className="font-semibold text-xl text-black mb-2">Excellent Support</h3>
+            <p className="text-gray-600">
+              Our support team is always ready to help with any questions or issues.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Call-to-Action */}
+      <section className="bg-gray-800 text-white p-10 rounded-xl text-center shadow-lg">
+        <h2 className="text-3xl font-bold mb-4">Have Questions?</h2>
+        <p className="mb-6">
+          Reach out to us anytime! We're here to assist you with anything you need.
+        </p>
+        <Link href="/contact">
+          <button className="bg-white text-blue-600 px-6 py-3 rounded-md font-semibold hover:bg-gray-100 transition">
+            Contact Us
+          </button>
+        </Link>
+      </section>
+
     </div>
   );
 }
